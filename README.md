@@ -1,16 +1,48 @@
-# React + Vite
+# PasteHub — Paste-App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A pastebin-style web app for creating, viewing, editing and sharing text pastes, built with React, Redux Toolkit and Tailwind CSS.
 
-Currently, two official plugins are available:
+**Live:** [paste-app-ten-mu.vercel.app](https://paste-app-ten-mu.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Create pastes** — give your paste a title and content, save it to your browser's local storage
+- **View pastes** — open any saved paste with a clean reader view and its creation timestamp
+- **Edit pastes** — update title and content of existing pastes
+- **Delete pastes** — remove pastes you no longer need
+- **Copy to clipboard** — copy paste content with one click, plus a dedicated share copy action
+- **Search** — filter your pastes by title from the home screen
+- **Persistent storage** — pastes live in `localStorage`, so they survive page reloads
+- **Dark mode support** — Tailwind dark theme styles throughout
+- **Toast notifications** — success feedback via React Hot Toast
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+**Frontend:** React 19, Vite, React Router DOM (createBrowserRouter), Redux Toolkit, Tailwind CSS, PostCSS, Autoprefixer, react-hot-toast, Lucide React
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project structure
+
+```text
+src/
+  App.jsx            # router setup (/, /pastes, /pastes/:id)
+  store.js           # Redux store with localStorage sync
+  layout/            # Layout wrapper + Navbar
+  components/
+    Home.jsx         # create/edit form + search
+    Paste.jsx        # paste list with search, edit/view/delete/copy/share
+    ViewPaste.jsx    # single-paste reader + copy button
+  redux/
+    pasteSlice.js    # add/update/delete/reset pastes
+  index.css          # Tailwind base + custom styles
+```
+
+## Run locally
+
+```bash
+npm install
+npm run dev   # Vite dev server, usually http://localhost:5173
+npm run build # production build -> dist/
+npm run preview
+```
+
+No backend or API key required — everything runs in the browser.
